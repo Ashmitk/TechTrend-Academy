@@ -57,8 +57,8 @@ def df_to_db(df, ticker):
     columns = ['Ticker', 'Date', 'Open', 'High', 'Low', 'Close', 'Volume', 'RSI', 'SMA_50', 'Lagged_Return', 'Target']
     df_insert = df_insert[columns]
     
-    # Convert Target NaN to None for SQL
-    df_insert['Target'] = df_insert['Target'].replace({np.nan: None})
+    # Convert all NaN values to None for SQL compatibility
+    df_insert = df_insert.replace({np.nan: None})
     
     # Insert Data using session
     with SessionLocal() as session:

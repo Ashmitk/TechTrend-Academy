@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTrend Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <h1 class="brand">TechTrend <span>Control</span></h1>
+            <p class="sidebar-desc">Search for live stocks and control the indicators overlaid on the data.</p>
+            
+            <form id="control-form">
+                <div class="form-group">
+                    <label for="ticker">Ticker Search Engine</label>
+                    <input type="text" id="ticker" value="AAPL" autocomplete="off">
+                    <div class="popular-tickers">
+                        <span class="ticker-chip" data-ticker="AAPL">AAPL</span>
+                        <span class="ticker-chip" data-ticker="MSFT">MSFT</span>
+                        <span class="ticker-chip" data-ticker="NVDA">NVDA</span>
+                        <span class="ticker-chip" data-ticker="TSLA">TSLA</span>
+                        <span class="ticker-chip" data-ticker="AMZN">AMZN</span>
+                    </div>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="force_refresh">
+                    <label for="force_refresh">Force API Fetch (Bypass Cache)</label>
+                </div>
+
+                <div class="divider"></div>
+                <h3 class="group-title">Indicator Toggles</h3>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="show_sma" checked>
+                    <label for="show_sma">Show 50-Day SMA</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="show_rsi" checked>
+                    <label for="show_rsi">Show 14-Day RSI</label>
+                </div>
+
+                <button type="submit" class="btn-primary" id="search-btn">Analyze Ticker</button>
+            </form>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div>
+                    <h2 class="page-title">TechTrend Academy: <span id="display-ticker" class="accent-text">AAPL</span></h2>
+                    <p class="subtitle">Teaching Explainable AI through Financial Data.</p>
+                </div>
+                <div class="loader" id="main-loader" style="display: none;"></div>
+            </header>
+
+            <div id="error-message" class="error-msg" style="display: none;"></div>
+
+            <!-- Live Metrics -->
+            <section class="metrics-grid">
+                <div class="metric-card glass-panel">
+                    <h4 class="metric-label">Current Price</h4>
+                    <div class="metric-value" id="val-price">--</div>
+                    <div class="metric-sub" id="sub-price">--</div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <h4 class="metric-label">Trading Volume</h4>
+                    <div class="metric-value" id="val-vol">--</div>
+                </div>
+                <div class="metric-card glass-panel">
+                    <h4 class="metric-label" id="sma-label">50-Day SMA</h4>
+                    <div class="metric-value" id="val-sma">--</div>
+                </div>
+            </section>
+
+            <!-- Chart -->
+            <section class="chart-section glass-panel">
+                <h3 class="section-title">Interactive Financial Chart</h3>
+                <div id="chart-container"></div>
+            </section>
+
+            <!-- AI Engine -->
+            <section class="ai-section">
+                <h3 class="section-title glow-title">The "Glass Box" AI Prediction Engine</h3>
+                <div class="ai-grid">
+                    <!-- Forecast Card -->
+                    <div class="ai-card glass-panel glow-border">
+                        <h4 class="ai-card-title">Binary Forecast</h4>
+                        <div id="ai-prediction-box" class="prediction-box">
+                            <span class="pred-text" id="pred-text">Awaiting Data...</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Confidence Card -->
+                    <div class="ai-card glass-panel">
+                        <h4 class="ai-card-title">Confidence Score</h4>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="conf-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="conf-text" id="conf-text">--% confident</p>
+                    </div>
+                </div>
+
+                <!-- Explanations -->
+                <div class="explanations-grid">
+                    <div class="exp-card glass-panel">
+                        <h4 class="exp-title">Explaining the <em>Why</em></h4>
+                        <p class="exp-text" id="text-explanation">Loading teacher explanation...</p>
+                    </div>
+                    <div class="exp-card glass-panel">
+                        <h4 class="exp-title">The Data Science View</h4>
+                        <p class="exp-text" id="text-feature">Loading feature insight...</p>
+                    </div>
+                </div>
+
+                <!-- Feature Importance Chart -->
+                <div class="feature-chart-container glass-panel">
+                    <h4 class="exp-title">Feature Importance</h4>
+                    <div id="feature-chart"></div>
+                </div>
+            </section>
+
+            <!-- Audit Log -->
+            <section class="log-section glass-panel">
+                <h3 class="section-title">Prediction Audit Log</h3>
+                <p class="log-desc">History of predictions made for <span id="log-ticker">AAPL</span>.</p>
+                <div class="table-container">
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>Prediction Date</th>
+                                <th>Prediction</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
